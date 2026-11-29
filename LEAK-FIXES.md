@@ -43,6 +43,16 @@ review. The opt-in memory probe (below) exists so the next run can measure it.
   own lambdas on teardown.
 - Opening the Page Manager while it is already open now reuses the open window instead of opening a second one.
 
+## Installing it (Flatpak, built from this checkout)
+`com.core447.StreamController.yml` is upstream's manifest, and it builds upstream's `1.5.0-beta.14` tag, **without these fixes**.
+Use `flatpak-local.yml` instead: it is the same manifest, but builds this folder.
+
+    git clone https://github.com/aliaholes/streamcontroller && cd streamcontroller
+    git clone https://github.com/flathub/shared-modules shared-modules   # the manifest needs shared-modules/libusb/libusb.json
+    flatpak-builder --repo=../sc-repo --force-clean --install --user ../sc-build flatpak-local.yml   # build dirs OUTSIDE the checkout: the app copies its whole folder
+
+It installs as the same app id (`com.core447.StreamController`), so it replaces an installed copy and keeps its settings.
+
 ## The memory probe (off by default)
 `src/backend/MemProbe.py` does nothing unless the app starts with `STREAMCONTROLLER_MEMPROBE=1`:
 
